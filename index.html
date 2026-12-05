@@ -41,7 +41,7 @@ const upgradePool=[
  {id:'singularity',name:'Singularity Rounds',desc:'Your attacks hit 30% harder.',tag:'WEAPON',apply:()=>mods.damage*=1.3},
  {id:'phase',name:'Phase Drift',desc:'Move 16% faster and slip through danger.',tag:'MOBILITY',apply:()=>mods.move*=1.16},
  {id:'magnet',name:'Void Magnet',desc:'Pull energy fragments from farther away.',tag:'UTILITY',apply:()=>mods.magnet+=.75},
- {id:'hull',name:'Reinforced Shell',desc:'Restore 30 core integrity and raise max health by 10.',tag:'CORE',apply:()=>{mods.maxHp+=10;player.hp=Math.min(mods.maxHp,player.hp+30)}},
+ {id:'hull',name:'Reinforced Shell',desc:'Restore 30 core integrity and raise max health by 10.',tag:'CORE',apply:()=>{mods.maxHp+=10;player.maxHp=mods.maxHp;player.hp=Math.min(player.maxHp,player.hp+30)}},
  {id:'chain',name:'Arc Conductor',desc:'Shots jump to one nearby enemy.',tag:'WEAPON',apply:()=>mods.chain=Math.min(3,mods.chain+1)},
  {id:'orbit',name:'Orbit Shard',desc:'Add a spinning shard that damages nearby enemies.',tag:'DEFENSE',apply:()=>mods.orbital=Math.min(4,mods.orbital+1)},
  {id:'shield',name:'Void Shield',desc:'Gain a protective layer that absorbs one hit.',tag:'DEFENSE',apply:()=>mods.shield=Math.min(3,mods.shield+1)}
@@ -96,7 +96,7 @@ function pos(e){const r=canvas.getBoundingClientRect();pointer.x=e.clientX-r.lef
 canvas.addEventListener('pointerdown',e=>{if(state!=='playing')return;pointer.down=true;pointer.active=true;pos(e);canvas.setPointerCapture?.(e.pointerId)});
 canvas.addEventListener('pointermove',e=>{if(pointer.down)pos(e)});
 for(const ev of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(ev,()=>{pointer.down=false});
-$('startBtn').addEventListener('click',start);$('againBtn').addEventListener('click',start);$('pause').addEventListener('click',pause);$('resumeBtn').addEventListener('click',resume);$('quitBtn').addEventListener('click',()=>{if(player)endRun();$('pauseScreen').classList.add('hidden')});
+$('startBtn').addEventListener('click',start);$('againBtn').addEventListener('click',start);$('pause').addEventListener('click',pause);$('resumeBtn').addEventListener('click',resume);$('quitBtn').addEventListener('click',()=>{$('pauseScreen').classList.add('hidden');if(state==='paused'){state='playing';endRun()}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&state==='playing')pause()});
 $('bestStart').textContent=best;draw();
 })();
