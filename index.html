@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#080a12">
+<meta name="description" content="LOOPBREAK — survive the fracture. An endless dimension-shifting arcade roguelite.">
+<title>LOOPBREAK — The Fractured Dimension</title>
+<style>
+:root{color-scheme:dark;--bg:#080a12;--panel:#111522;--line:#252c40;--text:#f3f5ff;--muted:#929bb5;--cyan:#72f2ed;--violet:#a88bff;--pink:#ff6fae}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--text);overscroll-behavior:none}button{font:inherit;color:inherit}.game{position:relative;width:100%;height:100%;max-width:560px;margin:auto;overflow:hidden;background:radial-gradient(ellipse at 50% 38%,#171b31 0%,#0b0e19 48%,#070910 100%);touch-action:none;isolation:isolate}.game:before{content:"";position:absolute;inset:0;opacity:.18;pointer-events:none;background-image:linear-gradient(rgba(130,150,210,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(130,150,210,.09) 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(to bottom,black,transparent 88%)}canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}.hud{position:absolute;z-index:2;top:max(14px,env(safe-area-inset-top));left:16px;right:16px;pointer-events:none}.topline{display:flex;justify-content:space-between;align-items:flex-start}.brand{font-size:11px;font-weight:900;letter-spacing:.25em;color:var(--cyan)}.dimension{margin-top:5px;color:var(--muted);font-size:10px;letter-spacing:.14em;text-transform:uppercase}.stats{display:flex;gap:8px}.stat{min-width:62px;padding:7px 9px;border:1px solid #30364d;background:#0d1120cc;border-radius:11px;text-align:center;backdrop-filter:blur(8px)}.stat b{display:block;font-size:16px;line-height:1.1}.stat span{font-size:9px;letter-spacing:.12em;color:var(--muted)}.bars{display:grid;gap:7px;margin-top:14px}.barrow{display:flex;align-items:center;gap:8px;font-size:9px;color:var(--muted);letter-spacing:.12em}.bar{height:5px;flex:1;border-radius:8px;background:#252b3e;overflow:hidden}.fill{height:100%;width:100%;border-radius:8px;transition:width .15s linear}.hp{background:linear-gradient(90deg,#ff5e91,#ff9a9e)}.xp{background:linear-gradient(90deg,#6be7e1,#a78bfa)}.wave{position:absolute;top:118px;left:0;right:0;text-align:center;color:#8792ae;font-size:10px;letter-spacing:.2em;text-transform:uppercase;pointer-events:none}.wave strong{color:#e6e9ff}.bottom{position:absolute;z-index:2;bottom:max(18px,env(safe-area-inset-bottom));left:18px;right:18px;display:flex;justify-content:space-between;align-items:end;pointer-events:none}.hint{font-size:10px;color:#7f89a5;line-height:1.5;max-width:210px}.pause{pointer-events:auto;border:1px solid #353c54;background:#111625d9;border-radius:12px;width:42px;height:42px;font-size:15px}.overlay{position:absolute;z-index:5;inset:0;display:grid;place-items:center;padding:24px;background:#070912bd;backdrop-filter:blur(12px)}.overlay.hidden{display:none}.modal{width:min(100%,390px);text-align:center;padding:28px 22px;border:1px solid #303852;border-radius:24px;background:linear-gradient(155deg,#171c2d,#0d1120);box-shadow:0 24px 80px #0009}.eyebrow{font-size:10px;letter-spacing:.28em;color:var(--cyan);font-weight:800}.modal h1{font-size:clamp(34px,10vw,48px);letter-spacing:-.06em;margin:12px 0 4px;line-height:1}.modal h1 em{font-style:normal;color:var(--cyan)}.sub{color:var(--muted);font-size:13px;line-height:1.55;margin:12px auto 22px;max-width:280px}.primary{width:100%;border:0;border-radius:14px;padding:15px 18px;background:linear-gradient(100deg,#70e9e3,#9d8cff);color:#080b14;font-weight:900;letter-spacing:.12em;text-transform:uppercase;box-shadow:0 8px 28px #72f2ed24}.secondary{margin-top:10px;width:100%;padding:12px;border:1px solid #333b53;border-radius:13px;background:#141a2a;color:#c5cbe0;font-weight:700}.record{margin-top:17px;color:#77829e;font-size:11px}.choices{display:grid;gap:10px;margin-top:20px}.choice{padding:14px;text-align:left;border:1px solid #39415d;border-radius:15px;background:#171d30}.choice:active{transform:scale(.985);border-color:var(--cyan)}.choice b{display:block;font-size:14px}.choice span{display:block;color:#9da7c0;font-size:11px;line-height:1.4;margin-top:4px}.choice small{float:right;color:var(--cyan);font-size:9px;letter-spacing:.12em}.toast{position:absolute;z-index:3;top:44%;left:0;right:0;text-align:center;font-size:12px;letter-spacing:.22em;font-weight:900;color:var(--cyan);text-shadow:0 0 20px #72f2ed;pointer-events:none;opacity:0;transition:opacity .25s}.toast.show{opacity:1}.hidden{display:none!important}@media(min-width:560px){.game{border-left:1px solid #20263a;border-right:1px solid #20263a}}
+</style>
+</head>
+<body>
+<main class="game" id="game">
+<canvas id="field" aria-label="LOOPBREAK game arena"></canvas>
+<section class="hud" id="hud">
+ <div class="topline"><div><div class="brand">LOOPBREAK</div><div class="dimension" id="dimension">DIMENSION 01 · STABLE</div></div>
+ <div class="stats"><div class="stat"><b id="score">0</b><span>SCORE</span></div><div class="stat"><b id="kills">0</b><span>ELIMINATED</span></div></div></div>
+ <div class="bars"><div class="barrow">CORE <div class="bar"><div class="fill hp" id="healthFill"></div></div><span id="healthText">100</span></div><div class="barrow">EVOLVE <div class="bar"><div class="fill xp" id="xpFill"></div></div><span id="levelText">LV 1</span></div></div>
+</section>
+<div class="wave" id="wave">WAVE <strong>01</strong> · THE FRACTURE IS QUIET</div>
+<div class="toast" id="toast"></div>
+<div class="bottom"><div class="hint">DRAG TO MOVE<br><span style="color:#a8b2cb">Your core attacks automatically.</span></div><button class="pause" id="pause" aria-label="Pause game">Ⅱ</button></div>
+<div class="overlay" id="startScreen"><div class="modal"><div class="eyebrow">A DIMENSION-SHIFTING ARCADE ROGUELITE</div><h1>LOOP<em>BREAK</em></h1><div class="sub">Reality is unstable. Your core is the only thing keeping you alive. Move, evolve, and survive the fracture.</div><button class="primary" id="startBtn">Enter the fracture</button><div class="record">BEST RUN <b id="bestStart">0</b></div></div></div>
+<div class="overlay hidden" id="upgradeScreen"><div class="modal"><div class="eyebrow">EVOLUTION AVAILABLE</div><h2 style="margin:9px 0 0;font-size:25px">Choose your mutation</h2><div class="sub" style="margin-bottom:0">Every choice changes how your next run unfolds.</div><div class="choices" id="choices"></div></div></div>
+<div class="overlay hidden" id="pauseScreen"><div class="modal"><div class="eyebrow">SIGNAL SUSPENDED</div><h2 style="font-size:28px;margin:10px 0">Paused</h2><div class="sub">The fracture can wait.</div><button class="primary" id="resumeBtn">Resume</button><button class="secondary" id="quitBtn">End run</button></div></div>
+<div class="overlay hidden" id="gameOverScreen"><div class="modal"><div class="eyebrow">CORE SIGNATURE LOST</div><h2 style="font-size:30px;margin:10px 0">Run fractured.</h2><div class="sub">Every ending leaves a trace. The next loop begins stronger.</div><div class="stats" style="justify-content:center;margin:18px 0"><div class="stat"><b id="finalScore">0</b><span>SCORE</span></div><div class="stat"><b id="finalKills">0</b><span>ELIMINATED</span></div><div class="stat"><b id="finalTime">0:00</b><span>TIME</span></div></div><button class="primary" id="againBtn">Break the loop again</button><div class="record">PERSONAL BEST <b id="bestEnd">0</b></div></div></div>
+</main>
+<script>
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id), canvas=$('field'),ctx=canvas.getContext('2d'),game=$('game');
+const TAU=Math.PI*2,rand=(a,b)=>a+Math.random()*(b-a),clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+let W=0,H=0,DPR=1,last=0,raf=0,state='menu',player,enemies=[],bullets=[],orbs=[],particles=[],stars=[],score=0,kills=0,elapsed=0,spawnClock=0,shiftClock=0,shiftIndex=0,level=1,xp=0,xpNeed=8,shake=0,runId=0;
+let best=Number(localStorage.getItem('loopbreak_best')||0);
+let pointer={x:0,y:0,down:false,active:false};
+let mods={damage:1,rate:1,move:1,magnet:1,maxHp:100,shield:0,chain:0,orbital:0};
+const upgradePool=[
+ {id:'pulse',name:'Overclocked Pulse',desc:'Your core fires 22% faster.',tag:'WEAPON',apply:()=>mods.rate*=1.22},
+ {id:'singularity',name:'Singularity Rounds',desc:'Your attacks hit 30% harder.',tag:'WEAPON',apply:()=>mods.damage*=1.3},
+ {id:'phase',name:'Phase Drift',desc:'Move 16% faster and slip through danger.',tag:'MOBILITY',apply:()=>mods.move*=1.16},
+ {id:'magnet',name:'Void Magnet',desc:'Pull energy fragments from farther away.',tag:'UTILITY',apply:()=>mods.magnet+=.75},
+ {id:'hull',name:'Reinforced Shell',desc:'Restore 30 core integrity and raise max health by 10.',tag:'CORE',apply:()=>{mods.maxHp+=10;player.hp=Math.min(mods.maxHp,player.hp+30)}},
+ {id:'chain',name:'Arc Conductor',desc:'Shots jump to one nearby enemy.',tag:'WEAPON',apply:()=>mods.chain=Math.min(3,mods.chain+1)},
+ {id:'orbit',name:'Orbit Shard',desc:'Add a spinning shard that damages nearby enemies.',tag:'DEFENSE',apply:()=>mods.orbital=Math.min(4,mods.orbital+1)},
+ {id:'shield',name:'Void Shield',desc:'Gain a protective layer that absorbs one hit.',tag:'DEFENSE',apply:()=>mods.shield=Math.min(3,mods.shield+1)}
+];
+function resize(){const r=game.getBoundingClientRect();DPR=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;canvas.width=Math.round(W*DPR);canvas.height=Math.round(H*DPR);ctx.setTransform(DPR,0,0,DPR,0,0);if(player){player.x=clamp(player.x,22,W-22);player.y=clamp(player.y,150,H-85)}}
+addEventListener('resize',resize);resize();
+function reset(){runId++;score=0;kills=0;elapsed=0;spawnClock=.4;shiftClock=24;shiftIndex=0;level=1;xp=0;xpNeed=8;shake=0;enemies=[];bullets=[];orbs=[];particles=[];mods={damage:1,rate:1,move:1,maxHp:100,magnet:1,shield:0,chain:0,orbital:0};player={x:W/2,y:H*.66,r:11,hp:100,maxHp:100,fire:0,aim:0,invuln:0};stars=Array.from({length:55},()=>({x:Math.random()*W,y:Math.random()*H,s:rand(.5,1.7),a:rand(.15,.65)}));updateHud()}
+function start(){reset();state='playing';hideAll();$('hud').classList.remove('hidden');$('wave').classList.remove('hidden');$('pause').classList.remove('hidden');last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop)}
+function hideAll(){['startScreen','upgradeScreen','pauseScreen','gameOverScreen'].forEach(id=>$(id).classList.add('hidden'))}
+function updateHud(){$('score').textContent=Math.floor(score);$('kills').textContent=kills;$('healthFill').style.width=(player?player.hp/player.maxHp*100:100)+'%';$('healthText').textContent=player?Math.ceil(player.hp):100;$('xpFill').style.width=(xp/xpNeed*100)+'%';$('levelText').textContent='LV '+level;$('bestStart').textContent=best}
+function say(text){const t=$('toast');t.textContent=text;t.classList.add('show');clearTimeout(say.timer);say.timer=setTimeout(()=>t.classList.remove('show'),1500)}
+function spawnEnemy(){const edge=Math.floor(Math.random()*4);let x,y;if(edge===0){x=rand(15,W-15);y=145}else if(edge===1){x=W-12;y=rand(150,H-90)}else if(edge===2){x=rand(15,W-15);y=H-85}else{x=12;y=rand(150,H-90)}const tough=Math.random()<Math.min(.28,.07+elapsed/180);enemies.push({x,y,r:tough?14:9,hp:tough?3:1,max:tough?3:1,speed:rand(35,53)+Math.min(35,elapsed*.18),type:tough?'heavy':'normal',hit:0,phase:rand(0,TAU)})}
+function burst(x,y,color,n=8){for(let i=0;i<n;i++){const a=rand(0,TAU),s=rand(25,150);particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:rand(.2,.55),max:.55,color,r:rand(1,3)})}}
+function fire(){if(!enemies.length)return;let target=null,dist=Infinity;for(const e of enemies){const d=Math.hypot(e.x-player.x,e.y-player.y);if(d<dist){dist=d;target=e}}if(!target)return;const a=Math.atan2(target.y-player.y,target.x-player.x);player.aim=a;const speed=410;bullets.push({x:player.x+Math.cos(a)*13,y:player.y+Math.sin(a)*13,vx:Math.cos(a)*speed,vy:Math.sin(a)*speed,life:1.2,damage:mods.damage,chain:mods.chain});player.fire=.48/mods.rate}
+function damagePlayer(amount=12){if(player.invuln>0)return;if(mods.shield>0){mods.shield--;player.invuln=.65;say('SHIELD ABSORBED');burst(player.x,player.y,'#83f4ed',14);return}player.hp-=amount;player.invuln=.65;shake=7;burst(player.x,player.y,'#ff6f9f',12);if(player.hp<=0)endRun()}
+function killEnemy(index){const e=enemies[index];if(!e)return;burst(e.x,e.y,e.type==='heavy'?'#ff8bb5':'#a88bff',e.type==='heavy'?15:8);enemies.splice(index,1);kills++;score+=e.type==='heavy'?35:10;orbs.push({x:e.x,y:e.y,r:5,value:e.type==='heavy'?3:1,phase:rand(0,TAU)});updateHud()}
+function gainXp(v){xp+=v;while(xp>=xpNeed){xp-=xpNeed;level++;xpNeed=Math.ceil(xpNeed*1.32+3);showUpgrades()}}
+function showUpgrades(){state='upgrade';$('upgradeScreen').classList.remove('hidden');$('choices').innerHTML='';const pool=[...upgradePool].sort(()=>Math.random()-.5).slice(0,3);pool.forEach(u=>{const b=document.createElement('button');b.className='choice';b.innerHTML='<small>'+u.tag+'</small><b>'+u.name+'</b><span>'+u.desc+'</span>';b.addEventListener('click',()=>{u.apply();$('upgradeScreen').classList.add('hidden');state='playing';say(u.name.toUpperCase());updateHud();last=performance.now()},{once:true});$('choices').appendChild(b)})}
+function shift(){shiftIndex++;const names=['GRAVITY FLUX','TIME DILATION','FRACTURE SURGE','POLARITY FLIP'];const name=names[(shiftIndex-1)%names.length];$('dimension').textContent='DIMENSION '+String(shiftIndex+1).padStart(2,'0')+' · '+name;$('wave').innerHTML='REALITY SHIFT <strong>'+name+'</strong>';say('REALITY SHIFT');shake=5;for(let i=0;i<18;i++)burst(rand(0,W),rand(150,H-100),'#72f2ed',2);shiftClock=28}
+function update(dt){if(state!=='playing')return;elapsed+=dt;spawnClock-=dt;shiftClock-=dt;if(spawnClock<=0){spawnEnemy();spawnClock=Math.max(.34,1.12-elapsed*.006)*rand(.72,1.2)}if(shiftClock<=0)shift();if(player.invuln>0)player.invuln-=dt;
+ if(pointer.down&&pointer.active){const dx=pointer.x-player.x,dy=pointer.y-player.y,d=Math.hypot(dx,dy),step=Math.min(d,260*mods.move*dt);if(d>1){player.x+=dx/d*step;player.y+=dy/d*step}}player.x=clamp(player.x,18,W-18);player.y=clamp(player.y,140,H-78);
+ player.fire-=dt;if(player.fire<=0)fire();
+ for(let i=enemies.length-1;i>=0;i--){const e=enemies[i];e.phase+=dt*3;const dx=player.x-e.x,dy=player.y-e.y,d=Math.hypot(dx,dy)||1;e.x+=dx/d*e.speed*dt;e.y+=dy/d*e.speed*dt;if(d<e.r+player.r){damagePlayer(e.type==='heavy'?19:12);e.x-=dx/d*18;e.y-=dy/d*18} }
+ for(let i=bullets.length-1;i>=0;i--){const b=bullets[i];b.x+=b.vx*dt;b.y+=b.vy*dt;b.life-=dt;let hit=-1;for(let j=0;j<enemies.length;j++){const e=enemies[j];if(Math.hypot(e.x-b.x,e.y-b.y)<e.r+4){hit=j;break}}if(hit>=0){const e=enemies[hit];e.hp-=b.damage;e.hit=.1;burst(b.x,b.y,'#72f2ed',3);if(e.hp<=0){const ex=e.x,ey=e.y;killEnemy(hit);if(b.chain>0&&enemies.length){let near=0,nd=Infinity;enemies.forEach((q,j)=>{const d=Math.hypot(q.x-ex,q.y-ey);if(d<nd){nd=d;near=j}});const q=enemies[near];bullets.push({x:ex,y:ey,vx:(q.x-ex)/Math.max(1,nd)*350,vy:(q.y-ey)/Math.max(1,nd)*350,life:.8,damage:b.damage*.7,chain:b.chain-1})}}bullets.splice(i,1);continue}if(b.life<=0||b.x<-20||b.x>W+20||b.y<120||b.y>H+20)bullets.splice(i,1)}
+ for(let i=orbs.length-1;i>=0;i--){const o=orbs[i];const dx=player.x-o.x,dy=player.y-o.y,d=Math.hypot(dx,dy)||1;const range=85+mods.magnet*65;if(d<range){o.x+=dx/d*(130+mods.magnet*90)*dt;o.y+=dy/d*(130+mods.magnet*90)*dt}if(d<player.r+o.r+5){gainXp(o.value);score+=o.value*2;orbs.splice(i,1);updateHud()}}
+ for(const p of particles){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=.97;p.vy*=.97;p.life-=dt}particles=particles.filter(p=>p.life>0);
+ if(mods.orbital){for(let n=0;n<mods.orbital;n++){const a=elapsed*2.8+n*TAU/mods.orbital,ox=player.x+Math.cos(a)*31,oy=player.y+Math.sin(a)*31;for(let i=enemies.length-1;i>=0;i--){const e=enemies[i];if(Math.hypot(e.x-ox,e.y-oy)<e.r+5){e.hp-=5*dt;if(e.hp<=0)killEnemy(i)}}}}
+ score+=dt*2;shake=Math.max(0,shake-dt*18);updateHud();$('wave').innerHTML='WAVE <strong>'+String(1+Math.floor(elapsed/25)).padStart(2,'0')+'</strong> · '+(shiftClock<5?'REALITY UNSTABLE':'SURVIVE THE FRACTURE');
+}
+function draw(){ctx.save();if(shake)ctx.translate(rand(-shake,shake),rand(-shake,shake));ctx.clearRect(-10,-10,W+20,H+20);
+ for(const s of stars){ctx.globalAlpha=s.a;ctx.fillStyle='#b9c9ff';ctx.fillRect(s.x,s.y,s.s,s.s)}ctx.globalAlpha=1;
+ // Subtle arena boundary
+ ctx.strokeStyle='#30375088';ctx.lineWidth=1;ctx.strokeRect(10,132,W-20,H-215);
+ // XP fragments
+ for(const o of orbs){o.phase+=.025;ctx.save();ctx.translate(o.x,o.y);ctx.rotate(o.phase);ctx.shadowBlur=13;ctx.shadowColor='#72f2ed';ctx.fillStyle='#72f2ed';ctx.beginPath();ctx.moveTo(0,-o.r-2);ctx.lineTo(o.r,0);ctx.lineTo(0,o.r+2);ctx.lineTo(-o.r,0);ctx.closePath();ctx.fill();ctx.restore()}
+ // Enemies
+ for(const e of enemies){ctx.save();ctx.translate(e.x,e.y);ctx.rotate(e.phase*.12);ctx.shadowBlur=18;ctx.shadowColor=e.type==='heavy'?'#ff6fae':'#a88bff';ctx.strokeStyle=e.type==='heavy'?'#ff8ab8':'#b39aff';ctx.fillStyle=e.hit>0?'#fff':'#17172b';ctx.lineWidth=2;ctx.beginPath();if(e.type==='heavy'){ctx.rect(-e.r,-e.r,e.r*2,e.r*2)}else{ctx.moveTo(0,-e.r-2);ctx.lineTo(e.r+2,0);ctx.lineTo(0,e.r+2);ctx.lineTo(-e.r-2,0);ctx.closePath()}ctx.fill();ctx.stroke();ctx.restore()}
+ // Bullets
+ for(const b of bullets){ctx.save();ctx.shadowBlur=14;ctx.shadowColor='#72f2ed';ctx.fillStyle='#d9fffb';ctx.beginPath();ctx.arc(b.x,b.y,3,0,TAU);ctx.fill();ctx.restore()}
+ // Orbit shards
+ if(player&&mods.orbital){for(let n=0;n<mods.orbital;n++){const a=elapsed*2.8+n*TAU/mods.orbital;const x=player.x+Math.cos(a)*31,y=player.y+Math.sin(a)*31;ctx.save();ctx.shadowBlur=15;ctx.shadowColor='#ff8bc2';ctx.fillStyle='#ff9acb';ctx.beginPath();ctx.arc(x,y,5,0,TAU);ctx.fill();ctx.restore()}}
+ // Particles
+ for(const p of particles){ctx.globalAlpha=clamp(p.life/p.max,0,1);ctx.fillStyle=p.color;ctx.fillRect(p.x,p.y,p.r,p.r)}ctx.globalAlpha=1;
+ if(player){ctx.save();ctx.translate(player.x,player.y);if(player.invuln>0&&Math.floor(elapsed*18)%2===0)ctx.globalAlpha=.35;ctx.shadowBlur=26;ctx.shadowColor='#72f2ed';ctx.fillStyle='#72f2ed';ctx.beginPath();ctx.arc(0,0,player.r+3,0,TAU);ctx.fill();ctx.shadowBlur=0;ctx.fillStyle='#eaffff';ctx.beginPath();ctx.arc(0,0,player.r*.55,0,TAU);ctx.fill();ctx.strokeStyle='#9bfff8';ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(0,0,player.r+9,0,TAU);ctx.stroke();ctx.restore()}
+ ctx.restore()}
+function loop(now){if(state!=='playing'){draw();return}const dt=Math.min(.033,(now-last)/1000||0);last=now;update(dt);draw();raf=requestAnimationFrame(loop)}
+function endRun(){if(state==='over')return;state='over';best=Math.max(best,Math.floor(score));localStorage.setItem('loopbreak_best',String(best));$('finalScore').textContent=Math.floor(score);$('finalKills').textContent=kills;$('finalTime').textContent=Math.floor(elapsed/60)+':'+String(Math.floor(elapsed%60)).padStart(2,'0');$('bestEnd').textContent=best;$('gameOverScreen').classList.remove('hidden');$('pause').classList.add('hidden');cancelAnimationFrame(raf);draw()}
+function pause(){if(state==='playing'){state='paused';$('pauseScreen').classList.remove('hidden');cancelAnimationFrame(raf)}}
+function resume(){if(state==='paused'){$('pauseScreen').classList.add('hidden');state='playing';last=performance.now();raf=requestAnimationFrame(loop)}}
+function quit(){if(state==='paused'){state='over';$('pauseScreen').classList.add('hidden');endRun()}}
+function pos(e){const r=canvas.getBoundingClientRect();pointer.x=e.clientX-r.left;pointer.y=e.clientY-r.top}
+canvas.addEventListener('pointerdown',e=>{if(state!=='playing')return;pointer.down=true;pointer.active=true;pos(e);canvas.setPointerCapture?.(e.pointerId)});
+canvas.addEventListener('pointermove',e=>{if(pointer.down)pos(e)});
+for(const ev of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(ev,()=>{pointer.down=false});
+$('startBtn').addEventListener('click',start);$('againBtn').addEventListener('click',start);$('pause').addEventListener('click',pause);$('resumeBtn').addEventListener('click',resume);$('quitBtn').addEventListener('click',()=>{if(player)endRun();$('pauseScreen').classList.add('hidden')});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&state==='playing')pause()});
+$('bestStart').textContent=best;draw();
+})();
+</script>
+</body>
+</html>
